@@ -24,15 +24,16 @@ st.markdown("""
 .block-container{max-width:1180px;padding-top:2.2rem}
 
 /* ---------- 2 gros boutons de navigation ---------- */
-.st-key-btn_article button,.st-key-btn_sim button,.st-key-btn_guide button{
+.st-key-btn_article button,.st-key-btn_sim button,.st-key-btn_guide button,.st-key-btn_demo button{
  height:84px;border:0!important;border-radius:20px!important;color:#fff!important;position:relative;overflow:hidden;
  box-shadow:0 14px 34px rgba(29,78,216,.35);transition:transform .2s ease, box-shadow .2s ease;animation:fadeUp .7s ease both}
 .st-key-btn_article button{background:linear-gradient(120deg,#1d4ed8 0%,#0ea5e9 100%)!important}
 .st-key-btn_sim button{background:linear-gradient(120deg,#059669 0%,#0d9488 55%,#0891b2 100%)!important;box-shadow:0 14px 34px rgba(5,150,105,.35);animation-delay:.1s}
 .st-key-btn_guide button{background:linear-gradient(120deg,#7c3aed 0%,#a855f7 55%,#db2777 100%)!important;box-shadow:0 14px 34px rgba(124,58,237,.35);animation-delay:.2s}
-.st-key-btn_article button *,.st-key-btn_sim button *,.st-key-btn_guide button *{color:#fff!important;font-size:1.35rem!important;font-weight:800!important;letter-spacing:.01em}
-.st-key-btn_article button:hover,.st-key-btn_sim button:hover,.st-key-btn_guide button:hover{transform:translateY(-5px) scale(1.02);box-shadow:0 22px 44px rgba(15,23,42,.30)}
-.st-key-btn_article button:before,.st-key-btn_sim button:before,.st-key-btn_guide button:before{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;
+.st-key-btn_demo button{background:linear-gradient(120deg,#ea580c 0%,#f97316 50%,#e11d48 100%)!important;box-shadow:0 14px 34px rgba(234,88,12,.35);animation-delay:.3s}
+.st-key-btn_article button *,.st-key-btn_sim button *,.st-key-btn_guide button *,.st-key-btn_demo button *{color:#fff!important;font-size:1.1rem!important;font-weight:800!important;letter-spacing:.01em}
+.st-key-btn_article button:hover,.st-key-btn_sim button:hover,.st-key-btn_guide button:hover,.st-key-btn_demo button:hover{transform:translateY(-5px) scale(1.02);box-shadow:0 22px 44px rgba(15,23,42,.30)}
+.st-key-btn_article button:before,.st-key-btn_sim button:before,.st-key-btn_guide button:before,.st-key-btn_demo button:before{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;
  background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:shine 3.2s ease-in-out infinite}
 
 /* ---------- image du thème ---------- */
@@ -94,7 +95,17 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 # =============================================================== 2 boutons visibles en haut
-c1, c2, c3 = st.columns(3, gap="large")
+@st.dialog("🎬 Démo de l'attaque", width="large")
+def _demo():
+    if DEMO_FILE.exists():
+        st.video(str(DEMO_FILE))
+    elif DEMO_URL:
+        st.video(DEMO_URL)
+    else:
+        st.info("La vidéo de démonstration sera ajoutée ici prochainement.")
+
+
+c1, c2, c3, c4 = st.columns(4, gap="medium")
 with c1:
     with st.container(key="btn_article"):
         if st.button("📄   Lire l'article", width="stretch"):
@@ -107,6 +118,10 @@ with c3:
     with st.container(key="btn_guide"):
         if st.button("📘   Guide de réalisation", width="stretch"):
             st.switch_page("views/guide.py")
+with c4:
+    with st.container(key="btn_demo"):
+        if st.button("🎬   Démo vidéo", width="stretch"):
+            _demo()
 st.write("")
 
 # =============================================================== image du thème
