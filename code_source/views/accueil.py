@@ -4,8 +4,8 @@ import streamlit as st
 HERO = Path(__file__).resolve().parent.parent / "assets" / "hero.png"
 # Vidéo de démonstration : dépose ton fichier ici (ou mets un lien YouTube dans DEMO_URL)
 DEMO_FILE = Path(__file__).resolve().parent.parent / "assets" / "demo_attaque.mp4"
-DEMO_URL = ""                                   # ex. "https://www.youtube.com/watch?v=XXXXXXXX"
-GITHUB_URL = "https://github.com/TON-COMPTE/TON-DEPOT"   # <-- remplace par ton lien GitHub
+DEMO_URL = "https://www.youtube.com/watch?v=AO_e_NPUVQM"                                   # ex. "https://www.youtube.com/watch?v=XXXXXXXX"
+GITHUB_URL = "https://github.com/hajarmazouzi43-cyber/MedShield"   # <-- remplace par ton lien GitHub
 
 # =============================================================== style : accueil BLANC + animations
 st.markdown("""
